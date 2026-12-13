@@ -33,16 +33,21 @@ The dependent variable is hourly environmental damages (`tot_d_elec`). Both pane
 
 ## Reproduction instructions
 
-### 1. Obtain the data
+### 1. Download the project
 
-The analysis uses the authors’ prepared datasets from the [AEA Data and Code Repository, openICPSR 119513 V1](https://doi.org/10.3886/E119513V1). The datasets are excluded from Git. The driver looks for missing files in the [latest public Release](https://github.com/gitma619-cmd/fell2021-table2-replication/releases/latest) of this project. **No data Release was available at the time of writing.** Until redistribution rights are confirmed and the files are published, place authorized copies in the following locations before running Stata.
+[Download the project ZIP](https://github.com/gitma619-cmd/fell2021-table2-replication/archive/refs/heads/main.zip) and extract it, or clone the repository with Git. The [replicated table](output/table2_replication.pdf) can be viewed without running the code.
 
-```text
-data/ERCOT_Final.dta
-data/MISO_Final_short.dta
-```
+The first run automatically retrieves the two datasets (about 311 MB total) from this project's [GitHub Release](https://github.com/gitma619-cmd/fell2021-table2-replication/releases/tag/table2-data-v1). The files are unchanged copies of the prepared datasets from the [AEA Data and Code Repository, openICPSR 119513 V1](https://doi.org/10.3886/E119513V1). They are stored separately from the Git history.
 
-The separate MISO weather file is unnecessary for Table 2. The [data preparation script](code/prepare_data.py) verifies both SHA-256 checksums before estimation. It reuses verified local files and saves a downloaded file only after its checksum matches. An unavailable asset or checksum mismatch stops the run before estimation. The local run reproduced the submitted CSV and LaTeX files exactly. Automatic retrieval from a live Release has not been independently tested.
+The [data preparation script](code/prepare_data.py) verifies each SHA-256 checksum before estimation and reuses valid local copies. If the network blocks automatic downloads, save the two Release assets at the following paths relative to the project root.
+
+| Release asset | Local path |
+|---|---|
+| [ERCOT_Final.dta](https://github.com/gitma619-cmd/fell2021-table2-replication/releases/download/table2-data-v1/ERCOT_Final.dta) | `data/ERCOT_Final.dta` |
+| [MISO_Final_short.dta](https://github.com/gitma619-cmd/fell2021-table2-replication/releases/download/table2-data-v1/MISO_Final_short.dta) | `data/MISO_Final_short.dta` |
+
+A checksum mismatch stops the run. Move the affected file aside and rerun the check to download a fresh copy. Table 2 does not require the separate MISO weather file.
+
 
 ### 2. Set up the software
 
@@ -62,10 +67,11 @@ ssc install ranktest
 In a fresh Stata session, change the path below to the directory containing [run_all.do](run_all.do). All other paths are relative.
 
 ```stata
-cd "path/to/Table2_Replication"
+cd "path/to/fell2021-table2-replication-main"
 do run_all.do check
 do run_all.do
 ```
 
-The optional first run checks the inputs without changing the outputs. The full run repeats the check, clears memory, estimates both panels, and replaces the two CSV files, [LaTeX table](output/table2_replication.tex), and [execution log](output/table2.log). Instrument selection may take several minutes. The log records `Table 2 complete` on success. Compile the LaTeX file separately to regenerate the PDF.
+The optional check downloads and verifies the inputs without changing the outputs. On Windows, leave the download window open until it closes automatically. The full run repeats the check, clears memory, estimates both panels, and replaces the two CSV files, [LaTeX table](output/table2_replication.tex), and [execution log](output/table2.log). Instrument selection may take several minutes. The log records `Table 2 complete` on success. Compile the LaTeX file separately to regenerate the PDF.
 
+**Verification.** A fresh clone with no local datasets downloaded both Release assets through Stata and completed all 11 regressions. Both CSV files and the LaTeX source matched the submitted files byte for byte.
