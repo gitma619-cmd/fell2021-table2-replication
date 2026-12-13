@@ -1,0 +1,7 @@
+# Release assets and incomplete transfers
+/data/
+*.[dD][tT][aA]
+*.part
+__pycache__/
+# Stata batch mode also writes a second log in the root.
+/run_all.log

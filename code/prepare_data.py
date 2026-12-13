@@ -5,8 +5,9 @@ import sys
 import tempfile
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import HTTPError
 
-RELEASE = "https://github.com/YOUR_OWNER/YOUR_REPO/releases/download/YOUR_TAG"
+RELEASE = "https://github.com/gitma619-cmd/fell2021-table2-replication/releases/latest/download"
 DATA = Path(__file__).resolve().parents[1] / "data"
 SHA256 = {
     "ERCOT_Final.dta": "aec9f0eca2c934bd72fc9a1df01c822de245c55f9c9b195712b80d0e177853ae",
@@ -33,9 +34,6 @@ def prepare(messages):
             verify(target, expected, name)
             messages.append(f"Verified local data/{name}")
             continue
-        if "YOUR_" in RELEASE:
-            raise ValueError(f"Missing data/{name}. Set RELEASE in code/prepare_data.py "
-                             "or supply an authorized local copy.")
         messages.append(f"Downloading {name} from {RELEASE}")
         # Stage on the same filesystem. Failed transfers never become inputs.
         with tempfile.TemporaryDirectory(dir=DATA) as staging:
@@ -52,6 +50,10 @@ if __name__ == "__main__":
     try:
         prepare(messages)
         status = "OK"
+    except HTTPError as exc:
+        messages.append(f"HTTP {exc.code}. Check that the latest public Release contains "
+                        "the requested asset or provide an authorized local copy in data/.")
+        status = "FAILED"
     except (OSError, ValueError) as exc:
         messages.append(str(exc))
         status = "FAILED"

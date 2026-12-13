@@ -1,6 +1,6 @@
 # ARE 202A | Replication of Table 2 in Fell, Kaffine, and Novan (2021)
 
-**Jie Ma** · [Replicated Table 2 (PDF)](output/table2_replication.pdf) · [Stata log](output/table2.log) · [Replication script](run_all.do)
+**Jie Ma** · [Project repository](https://github.com/gitma619-cmd/fell2021-table2-replication) · [Replicated Table 2 (PDF)](output/table2_replication.pdf) · [Stata log](output/table2.log) · [Replication script](run_all.do)
 
 This project reproduces all 11 specifications in Table 2 (p. 255) of Harrison Fell, Daniel T. Kaffine, and Kevin Novan (2021), [“Emissions, Transmission, and the Environmental Value of Renewable Energy,”](https://doi.org/10.1257/pol.20190258) *American Economic Journal: Economic Policy*, 13(2), 241–272. The table examines how transmission congestion changes the environmental benefits of wind generation in ERCOT and MISO.
 
@@ -35,14 +35,14 @@ The dependent variable is hourly environmental damages (`tot_d_elec`). Both pane
 
 ### 1. Obtain the data
 
-The analysis uses the authors’ prepared datasets from the [AEA Data and Code Repository, openICPSR 119513 V1](https://doi.org/10.3886/E119513V1). The Git repository excludes the datasets because redistribution permission has not been confirmed. **The GitHub Release link is not yet configured.** To rerun the analysis, place authorized copies of these two files in the project root’s `data/` directory.
+The analysis uses the authors’ prepared datasets from the [AEA Data and Code Repository, openICPSR 119513 V1](https://doi.org/10.3886/E119513V1). The datasets are excluded from Git. The driver looks for missing files in the [latest public Release](https://github.com/gitma619-cmd/fell2021-table2-replication/releases/latest) of this project. **No data Release was available at the time of writing.** Until redistribution rights are confirmed and the files are published, place authorized copies in the following locations before running Stata.
 
 ```text
 data/ERCOT_Final.dta
 data/MISO_Final_short.dta
 ```
 
-The separate MISO weather file is unnecessary for Table 2. The [data preparation script](code/prepare_data.py) verifies both SHA-256 checksums before estimation. It stops if a file is missing or fails verification in the current configuration. The local run reproduced the submitted CSV and LaTeX files exactly. Automatic retrieval from a live Release has not been independently tested.
+The separate MISO weather file is unnecessary for Table 2. The [data preparation script](code/prepare_data.py) verifies both SHA-256 checksums before estimation. It reuses verified local files and saves a downloaded file only after its checksum matches. An unavailable asset or checksum mismatch stops the run before estimation. The local run reproduced the submitted CSV and LaTeX files exactly. Automatic retrieval from a live Release has not been independently tested.
 
 ### 2. Set up the software
 

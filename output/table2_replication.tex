@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{booktabs,graphicx}
+\begin{document}
+\begin{table}[p]\centering
+\setcounter{table}{1}
+\caption{Average Marginal Effect of Wind Generation on Environmental Damages}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}\toprule
+\multicolumn{7}{l}{\textit{Panel A. ERCOT}}\\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\\midrule
+Wind & -51.65 & -50.30 & -52.77 & -51.84 & -52.35 & -54.65 \\
+ & (3.314) & (1.647) & (1.905) & (1.823) & (1.887) & (3.183) \\
+Wind \(\times\) Congested & 8.832 & 12.10 & 11.63 & 9.791 & 12.36 & 19.99 \\
+ & (2.968) & (2.117) & (1.980) & (1.795) & (2.263) & (8.599) \\
+Congested & 4,220 & -62,095 & -58,751 & -50,393 & -239,890 & -121,458 \\
+ & (15,731) & (9,603) & (9,228) & (8,500) & (387,872) & (62,811) \\
+Load &  & 69.27 & 68.62 &  &  &  \\
+ &  & (4.867) & (5.506) &  &  &  \\
+Load\(^2\) &  & -0.000380 & -0.000335 &  &  &  \\
+ &  & (0.000055) & (0.000064) &  &  &  \\
+Fuelratio &  & 5.015e+07 & 5.172e+07 & 5.209e+07 &  &  \\
+ &  & (1.788e+07) & (1.701e+07) & (1.700e+07) &  &  \\
+Fuelratio\(^2\) &  & -8.589e+08 & -8.459e+08 & -8.369e+08 &  &  \\
+ &  & (2.840e+08) & (2.675e+08) & (2.673e+08) &  &  \\
+Additional controls & N & N & Y & Y & Y & Y \\
+Zonal load & N & N & N & Y & Y & Y \\
+Fully interacted & N & N & N & N & Y & N \\
+IV & N & N & N & N & N & Y \\
+Observations & 43,824 & 43,824 & 43,824 & 43,824 & 43,824 & 43,823 \\
+\(R^2\) & 0.817 & 0.912 & 0.914 & 0.916 & 0.919 & 0.915 \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B. MISO}}\\
+ & (1) & (2) & (3) & (4) & (5) \\\midrule
+Wind & -55.29 & -83.29 & -80.11 & -86.57 & -88.89 \\
+ & (11.21) & (4.675) & (4.713) & (5.330) & (4.731) \\
+Wind \(\times\) Congested & -29.48 & 9.011 & 6.503 & 9.054 & 13.06 \\
+ & (10.29) & (3.922) & (3.823) & (4.221) & (3.776) \\
+Congested & 177,457 & -52,403 & -50,198 & -58,490 & -1,131,499 \\
+ & (38,975) & (17,173) & (15,320) & (15,172) & (571,209) \\
+Load &  & 156.37 & 82.33 &  &  \\
+ &  & (12.31) & (16.10) &  &  \\
+Load\(^2\) &  & -0.000484 & -0.000150 &  &  \\
+ &  & (0.000105) & (0.000114) &  &  \\
+Fuelratio &  & 3.345e+07 & 2.717e+07 & 2.909e+07 &  \\
+ &  & (1.040e+07) & (9.217e+06) & (1.180e+07) &  \\
+Fuelratio\(^2\) &  & -1.916e+08 & -1.615e+08 & -1.707e+08 &  \\
+ &  & (5.871e+07) & (5.207e+07) & (6.835e+07) &  \\
+Additional controls & N & N & Y & Y & Y \\
+Zonal load & N & N & N & Y & Y \\
+Fully interacted & N & N & N & N & Y \\
+Observations & 43,824 & 43,824 & 43,744 & 35,000 & 35,000 \\
+\(R^2\) & 0.848 & 0.954 & 0.959 & 0.950 & 0.952 \\
+\bottomrule\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+Notes. Outcome: total damage. Wind is in dollars per MWh. Standard errors clustered by month-year in parentheses. Columns (1)--(5) use OLS. ERCOT (6) uses IV with LASSO-selected instruments.
+\end{minipage}\end{table}
+\end{document}
